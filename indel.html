@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+</head>
+<style>
+    /* ========== GLOBAL RESET ========== */
+* {
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
+}
+
+/* ========== BASE STYLES ========== */
+body {
+   font-family: Arial, Helvetica, sans-serif;
+   line-height: 1.6;
+   color: #333;
+}
+
+h1, h2, h3 {
+   font-weight: 600;
+   color: #222;
+}
+
+section {
+   padding: 80px 10%;
+}
+
+.btn {
+   display: inline-block;
+   padding: 10px 20px;
+   border: none;
+   background: #007BFF;  /* primary accent color */
+   color: white;
+   text-decoration: none;
+   border-radius: 5px;
+   cursor: pointer;
+   transition: 0.3s;
+}
+
+.btn:hover {
+   background: #0056b3;
+}
+/* ========== HEADER ========== */
+header {
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   padding: 20px 10%;
+   background: white;
+   box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+   position: fixed;
+   top: 0;
+   width: 100%;
+   z-index: 1000;
+}
+
+.logo {
+   font-size: 24px;
+   font-weight: bold;
+   color: #007BFF;
+}
+
+.nav-links {
+   list-style: none;
+   display: flex;
+   gap: 30px;
+}
+
+.nav-links a {
+   text-decoration: none;
+   color: #333;
+   font-weight: 500;
+   transition: 0.3s;
+}
+
+.nav-links a:hover {
+   color: #007BFF;
+}
+
+.menu-toggle {
+   display: none; /* will show on mobile */
+   font-size: 28px;
+   cursor: pointer;
+}
+/* ========== HERO SECTION ========== */
+.hero {
+   height: 100vh;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   flex-direction: column;
+   text-align: center;
+   background: #f5f5f5;
+   padding-top: 80px; /* prevent overlap from header */
+}
+
+.hero h1 {
+   font-size: 48px;
+   margin-bottom: 10px;
+}
+
+.hero h1 span {
+   color: #007BFF;
+}
+
+.hero h2 {
+   font-size: 28px;
+   margin-bottom: 20px;
+   color: #555;
+}
+
+.hero p {
+   max-width: 600px;
+   margin: 0 auto 20px;
+   font-size: 18px;
+}
+/* ========== ABOUT SECTION ========== */
+.about {
+   background: #ffffff;
+}
+
+.about h2 {
+   text-align: center;
+   margin-bottom: 40px;
+   font-size: 32px;
+}
+
+.about-content {
+   display: flex;
+   align-items: center;
+   gap: 50px;
+}
+
+.about-content img {
+   width: 300px;
+   border-radius: 10px;
+   box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.about-text p {
+   margin-bottom: 15px;
+   font-size: 18px;
+   color: #555;
+}
+/* ========== SKILLS SECTION ========== */
+.skills {
+   background: #f9f9f9;
+}
+
+.skills h2 {
+   text-align: center;
+   margin-bottom: 40px;
+   font-size: 32px;
+}
+
+.skills-container {
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+   gap: 20px;
+}
+
+.skill {
+   background: white;
+   padding: 20px;
+   border-radius: 10px;
+   box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+   text-align: center;
+   transition: 0.3s;
+}
+
+.skill:hover {
+   transform: translateY(-5px);
+   box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.skill h3 {
+   margin-bottom: 10px;
+   font-size: 22px;
+   color: #007BFF;
+}
+
+.skill p {
+   color: #555;
+}
+/* ========== PROJECTS SECTION ========== */
+.projects {
+   background: #ffffff;
+}
+
+.projects h2 {
+   text-align: center;
+   margin-bottom: 40px;
+   font-size: 32px;
+}
+
+.projects-container {
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+   gap: 30px;
+}
+
+.project-card {
+   background: white;
+   border-radius: 10px;
+   box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+   padding-bottom: 20px;
+   overflow: hidden;
+   transition: 0.3s;
+}
+
+.project-card img {
+   width: 100%;
+   height: 200px;
+   object-fit: cover;
+}
+
+.project-card h3 {
+   font-size: 22px;
+   margin: 15px;
+}
+
+.project-card p {
+   margin: 0 15px 20px;
+   color: #555;
+}
+
+.project-card .btn {
+   margin-left: 15px;
+}
+
+.project-card:hover {
+   transform: translateY(-5px);
+   box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+/* ========== CONTACT SECTION ========== */
+.contact {
+   background: #f9f9f9;
+}
+
+.contact h2 {
+   text-align: center;
+   margin-bottom: 40px;
+   font-size: 32px;
+}
+
+.contact-form {
+   max-width: 600px;
+   margin: 0 auto;
+   display: flex;
+   flex-direction: column;
+   gap: 20px;
+}
+
+.contact-form input,
+.contact-form textarea {
+   padding: 15px;
+   font-size: 16px;
+   border: 1px solid #ccc;
+   border-radius: 5px;
+}
+
+.contact-form textarea {
+   height: 150px;
+   resize: none;
+}
+/* ========== FOOTER ========== */
+footer {
+   text-align: center;
+   padding: 20px;
+   background: #333;
+   color: white;
+}
+/* ========== RESPONSIVE DESIGN ========== */
+@media (max-width: 992px) {
+   header {
+      padding: 15px 5%;
+   }
+   section {
+      padding: 60px 5%;
+   }
+}
+
+@media (max-width: 768px) {
+   /* Stack About section vertically */
+   .about-content {
+      flex-direction: column;
+      text-align: center;
+   }
+
+   .about-content img {
+      width: 250px;
+   }
+
+   /* Show mobile menu icon */
+   .menu-toggle {
+      display: block;
+   }
+
+   /* Hide nav links initially */
+   .nav-links {
+      position: absolute;
+      top: 80px;
+      right: 0;
+      width: 200px;
+      background: white;
+      flex-direction: column;
+      gap: 20px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      display: none;
+   }
+
+   .nav-links.active {
+      display: flex;
+   }
+}
+/* Start hidden */
+section {
+   opacity: 0;
+   transform: translateY(50px);
+   transition: 0.6s ease-in-out;
+}
+
+/* Visible */
+section.visible {
+   opacity: 1;
+   transform: translateY(0);
+}
+
+
+
+</style>
+<body>
+    <header>  <!--The header section that contain the nav bar -->
+     <div class="logo">My Portfolio</div>
+
+    <nav>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+
+        </ul>
+    </nav>
+     <div class="menu-toggle">&#9776;</div> <!-- menu icon for mobile devices -->
+   </header>
+
+   <section id="home" class="hero"> <!-- This is the hero section that immediately introduces who you are and what you do. -->
+    <div class="hero-content">
+        <h1>Hi, I'm <span>AYODELE OMOGBOLAHAN</span></h1>
+        <h2>Web Developer</h2>
+        <p>I build responsive and user-friendly websites.</p>
+        <a href="#projects" class="btn">View my work</a>
+    </div>
+   </section>
+
+   <section id="about" class="about"> <!--The About section shares a brief introduction and photo.-->
+    <h2>About Me</h2>
+    <div class="about-content">
+        <img src="/image/portfolio.jpg" alt="My Photo">
+        <div class="about-text">
+            <p>Hello! I'm a passionate web developer with experience in building modern websites and web applications. I enjoy turning ideas into reality using code. </p>
+            <p>I specialize in front-end development, creating seamless user experiences with HTML, CSS, and JavaScript.</p>    
+        </div>
+    </div>
+   </section> 
+
+   <section id="Skills" class="skills"> <!--This section lists your main skills. We’ll style these boxes nicely with CSS later-->
+    <h2>My skills</h2>
+    <div class="skills-container">
+        <div class="skills">
+            <h3>HTML</h3>
+            <p>Advanced</p>
+        </div>
+
+        <div class="skill">
+            <h3>CSS</h3>
+            <p>Advanced</p>
+        </div>
+
+        <div class="skill">
+            <h3>JavaScript</h3>
+            <p>Intermediate</p>
+        </div>
+
+        <div class="skill">
+         <h3>React</h3>
+         <p>Intermediate</p>
+        </div>
+
+        <div class="skill">
+         <h3>Git & GitHub</h3>
+         <p>Intermediate</p>
+        </div>
+
+    </div>
+    </section>
+
+    <section id="projects" class="projects"> <!--Each project is inside a card with an image, title, description, and a link.-->
+        <h2>My Projects</h2>
+        <div class="Projects-container">
+            <div class="project-card">
+                <img src="https://via.placeholder.com/400x250" alt="Project 1">
+                <h3>Project Title 1</h3>
+                <p>Short description of the project. What it does or what tools were used.</p>
+                <a href="#" class="btn">View Project</a>
+
+            </div>
+
+            
+            <div class="project-card">
+                <img src="https://via.placeholder.com/400x250" alt="Project 2">
+                <h3>Project Title 2</h3>
+                <p>Short description of the project. What it does or what tools were used.</p>
+                <a href="#" class="btn">View Project</a>
+            </div>
+
+            <div class="project-card">
+                <img src="https://via.placeholder.com/400x250" alt="Project 3">
+                <h3>Project Title 3</h3>
+                <p>Short description of the project. What it does or what tools were used.</p>
+                <a href="#" class="btn">View Project</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact"> <!--This form will allow users to reach out to you. We will add JavaScript to validate it later.-->
+        <h2>Contact Me</h2>
+        <form class="contact-form">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Your Email" required>
+            <textarea placeholder="Your Message" required></textarea>
+            <button type="submit" class="btn">Send Message</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>© 2026 GBOLAHAN AYODELE. All Rights Reserved.</p>
+    </footer>
+
+</body>
+<script>
+    // ========== MOBILE MENU TOGGLE ==========
+const menuToggle = document.querySelector('.menu-toggle');
+const navLinks = document.querySelector('.nav-links');
+
+menuToggle.addEventListener('click', () => {
+   navLinks.classList.toggle('active');
+});
+
+// ========== SMOOTH SCROLLING ==========
+const links = document.querySelectorAll('nav a');
+
+links.forEach(link => {
+   link.addEventListener('click', function(e) {
+      e.preventDefault();
+      document.querySelector(this.getAttribute('href')).scrollIntoView({
+         behavior: 'smooth'
+      });
+      navLinks.classList.remove('active'); // close menu after click
+   });
+});
+
+// ========== SCROLL ANIMATION ==========
+const sections = document.querySelectorAll('section');
+
+window.addEventListener('scroll', showSections);
+
+function showSections() {
+   const triggerBottom = window.innerHeight * 0.8;
+
+   sections.forEach(section => {
+      const sectionTop = section.getBoundingClientRect().top;
+
+      if(sectionTop < triggerBottom) {
+         section.classList.add('visible');
+      }
+   });
+}
+showSections(); // run on page load
+
+// ========== SIMPLE FORM VALIDATION ==========
+const form = document.querySelector('.contact-form');
+
+form.addEventListener('submit', function(e) {
+   e.preventDefault();
+   alert('Message sent successfully!');
+   form.reset();
+});
+
+
+</script>
+</html>
